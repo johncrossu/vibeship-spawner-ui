@@ -6,7 +6,7 @@ import type { MissionControlProjectLineage } from '$lib/types/mission-control';
 
 type RecordLike = Record<string, unknown>;
 
-const DEFAULT_PREVIEW_BASE_URL = 'http://127.0.0.1:3333';
+const DEFAULT_PREVIEW_BASE_URL = process.env.SPAWNER_UI_URL?.replace(/\/$/, '') ?? 'http://127.0.0.1:3333';
 
 function asRecord(value: unknown): RecordLike | null {
 	return value && typeof value === 'object' ? (value as RecordLike) : null;
